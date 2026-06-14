@@ -1,0 +1,27 @@
+ 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-api-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: k8s-api-demo
+  template:
+    metadata:
+      labels:
+        app: k8s-api-demo
+    spec:
+      containers:
+        - name: k8s-api-demo
+          image: ds77/k8s-api-demo:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: APP_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: api-config
+                  key: APP_MESSAGE
